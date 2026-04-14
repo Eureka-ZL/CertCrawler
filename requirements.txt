@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+websockets
+sqlalchemy
+asyncpg
+apscheduler
+pydantic
+openai
+scrapy
+scrapy-playwright
+playwright
+requests
+python-dotenv
+psycopg2-binary
+greenlet

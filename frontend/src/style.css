@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg-page: #f2f4f6;
+    /* Bento-like light grey background */
+    --text-primary: #111111;
+    --text-secondary: #6e6e73;
+    --accent-color: #635bff;
+    --radius-bento: 24px;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+    .bento-grid {
+        @apply grid gap-6 p-6 mx-auto max-w-[1600px];
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .bento-card {
+        @apply bg-white transition-all duration-300 ease-out flex flex-col;
+        border-radius: var(--radius-bento);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .bento-card:hover {
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+    }
+
+    .bento-title {
+        @apply text-xl font-bold tracking-tight text-[#1d1d1f];
+    }
+
+    .bento-subtitle {
+        @apply text-sm font-medium text-[#86868b];
+    }
+
+    .btn-bento-primary {
+        @apply px-5 py-2.5 rounded-full bg-[#1d1d1f] text-white font-medium transition-transform active:scale-95 hover:bg-[#2d2d2f];
+    }
+
+    .btn-bento-secondary {
+        @apply px-5 py-2.5 rounded-full bg-[#f5f5f7] text-[#1d1d1f] font-medium transition-transform active:scale-95 hover:bg-[#e8e8ed];
+    }
+
+    .input-bento {
+        @apply px-4 py-3 rounded-2xl bg-[#f5f5f7] border-0 focus:ring-2 focus:ring-[#0071e3] transition-all outline-none w-full;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
